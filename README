@@ -1,0 +1,5 @@
+FOR UBUNTU
+sudo bash install-ubuntu.sh
+
+FOR WINDOWS
+powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
