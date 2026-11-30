@@ -12,7 +12,7 @@ from contextlib import contextmanager
 from fastapi import FastAPI, HTTPException, Header
 from pydantic import BaseModel, Field
 
-BASE = Path(os.getenv("SIMPLEVPN_DATA", "/opt/simplevpn"))
+BASE = Path(os.getenv("WELTRAUM_VPN_DATA", "/opt/weltraumvpn"))
 DB_PATH = BASE / "simplevpn.db"
 WG_INTERFACE = os.getenv("WG_INTERFACE", "wg0")
 WG_CONFIG = Path(os.getenv("WG_CONFIG", f"/etc/wireguard/{WG_INTERFACE}.conf"))
