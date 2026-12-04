@@ -164,6 +164,8 @@ def connect(data: ConnectData):
         config = f"""[Interface]
             PrivateKey = {private_key}
             Address = {client_ip}/32
+            PostUp = iptables -t nat -A POSTROUTING -s 10.8.0.0/24 -o eth0 -j MASQUERADE
+            PostDown = iptables -t nat -D POSTROUTING -s 10.8.0.0/24 -o eth0 -j MASQUERADE
             DNS = 1.1.1.1
 
             [Peer]
@@ -185,10 +187,13 @@ def health():
     return {"status": "ok"}
 
 if __name__ == "__main__":
+    import sys
     import uvicorn
-    
+
+    host = "0.0.0.0" if sys.platform.startswith("linux") else "127.0.0.1"
+
     uvicorn.run(
         app,
-        host="127.0.0.1",
+        host=host,
         port=8000
     )
